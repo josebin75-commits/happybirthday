@@ -24,20 +24,30 @@ document.addEventListener('DOMContentLoaded', () => {
     showSection('replies-section');
     loadReplies(letterId);
   } else {
-    showSection('create-section');
+    showSection('welcome-section');
     initCreatorMode();
+  }
+
+  // 시작 버튼 클릭 이벤트 등록
+  const startCreateBtn = document.getElementById('start-create-btn');
+  if (startCreateBtn) {
+    startCreateBtn.addEventListener('click', () => {
+      showSection('create-section');
+    });
   }
 });
 
 // 섹션 전환 함수
 function showSection(sectionId) {
-  const sections = ['create-section', 'success-section', 'replies-section'];
+  const sections = ['welcome-section', 'create-section', 'success-section', 'replies-section'];
   sections.forEach(id => {
     const el = document.getElementById(id);
-    if (id === sectionId) {
-      el.classList.remove('hidden');
-    } else {
-      el.classList.add('hidden');
+    if (el) {
+      if (id === sectionId) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
     }
   });
 }
